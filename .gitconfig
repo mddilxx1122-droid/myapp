@@ -1,3 +1,5 @@
 [user]
 	name = dilshad
 	email = dilshad@gmail.com
+[credential]
+	helper = store
