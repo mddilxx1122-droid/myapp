@@ -4,15 +4,54 @@
   <title>Pro Timer App</title>
   <style>
     body {
+      margin: 0;
       font-family: Arial;
-      text-align: center;
-      background: #111;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a5c);
       color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
     }
-    button {
+
+    .card {
+      background: #2c2c3e;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 90%;
       padding: 10px;
-      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
     }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #ff4c4c;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff2a2a;
+    }
+
     #popup {
       display: none;
       position: fixed;
@@ -20,35 +59,78 @@
       left:0;
       width:100%;
       height:100%;
-      background: rgba(0,0,0,0.9);
+      background: rgba(0,0,0,0.95);
       justify-content: center;
       align-items: center;
       flex-direction: column;
     }
+
     video {
-      width: 80%;
+      width: 90%;
+      max-width: 300px;
+      border-radius: 10px;
+    }
+
+    #closeBtn {
+      margin-top: 15px;
+      background: green;
     }
   </style>
 </head>
 <body>
 
-<h2>⏰ Timer App</h2>
+<div class="card">
+  <h2>⏰ Pro Timer</h2>
 
-<input type="number" id="minutes" placeholder="Enter minutes">
-<br>
-<button onclick="startTimer()">Start Timer</button>
+  <input type="number" id="minutes" placeholder="Enter minutes (e.g. 1)">
+  
+  <button onclick="startTimer()">Start Timer</button>
+</div>
 
 <div id="popup">
-  <h2>⚠ Time Over</h2>
-  <p>Video dekho tabhi app chalega</p>
-  
+  <h2>⛔ Time Over</h2>
+  <p>Video dekho tabhi aage badh sakte ho</p>
+
   <video id="myVideo" controls>
     <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
   </video>
 
-  <br><br>
   <button id="closeBtn" onclick="closePopup()" disabled>Continue</button>
 </div>
 
 <script>
-let timer
+let timer;
+
+function startTimer() {
+  let min = document.getElementById("minutes").value;
+
+  if (!min || min <= 0) {
+    alert("Sahi time daalo (example: 1 minute)");
+    return;
+  }
+
+  alert("Timer start ho gaya!");
+
+  timer = setTimeout(showPopup, min * 60000);
+}
+
+function showPopup() {
+  document.getElementById("popup").style.display = "flex";
+}
+
+let video = document.getElementById("myVideo");
+let btn = document.getElementById("closeBtn");
+
+video.onended = function() {
+  btn.disabled = false;
+};
+
+function closePopup() {
+  if (!btn.disabled) {
+    document.getElementById("popup").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
